@@ -1,0 +1,51 @@
+stages:
+  - prepare
+  - deploy-db
+  - deploy-app
+  - destroy-all
+
+.k8s-base:
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  tags:
+    - k8s-runner
+
+prepare:
+  extends: .k8s-base
+  stage: prepare
+  script:
+    - echo "Initializing Namespace, PVCs and Secrets..."
+    - kubectl apply -f wp-ns.yml
+    - kubectl apply -f wp-cm.yml
+    - kubectl apply -f db-pvc.yml
+    - kubectl apply -f $DBSECRETS 
+    - kubectl apply -f $AWS_SECRETS
+
+deploy-db:
+  extends: .k8s-base
+  stage: deploy-db
+  script:
+    - echo "Deploying Database..."
+    - kubectl apply -f db-deploy.yml
+    - kubectl apply -f db-service.yml
+    - kubectl rollout status deployment/db-deploy --namespace=wordpress-ns --timeout=90s
+
+deploy-app:
+  extends: .k8s-base
+  stage: deploy-app
+  script:
+    - echo "Deploying Application..."
+    - kubectl apply -f wp-deploy.yml
+    - kubectl apply -f wp-service.yml
+    - kubectl apply -f wp-ingress.yml
+    - kubectl apply -f backup-cronjob.yml
+    - kubectl rollout status deployment/wp-deploy --namespace=wordpress-ns --timeout=90s
+
+destroy-all:
+  extends: .k8s-base
+  stage: destroy-all
+  script:
+    - echo "Destroying everything..."
+    - kubectl delete namespace wordpress-ns
+  when: manual

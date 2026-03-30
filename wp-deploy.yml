@@ -18,6 +18,13 @@ spec:
         image: wordpress:latest
         ports:
         - containerPort: 80
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1"
         envFrom:
         - configMapRef:
             name: wp-cm

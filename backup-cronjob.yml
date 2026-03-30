@@ -35,6 +35,6 @@ spec:
               yum install -y mariadb105
               FILENAME="wp-db-$(date +%Y%m%d-%H%M).sql"
               mysqldump -h db-service -u root wordpress > /tmp/$FILENAME
-              aws s3 cp /tmp/$FILENAME s3://wp-bucket-659816910640-us-east-1-an/backups/$FILENAME
+              aws s3 cp /tmp/$FILENAME s3://wp-backup-659816910640-us-east-1-an/backups/$FILENAME
               echo "Backup $FILENAME uploaded successfully!"
           restartPolicy: OnFailure
