@@ -10,6 +10,8 @@ stages:
     entrypoint: [""]
   tags:
     - k8s-runner
+  variables:
+    KUBERNETES_MASTER: "https://kubernetes.default.svc"
 
 prepare:
   extends: .k8s-base
