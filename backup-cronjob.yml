@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mysql-s3-backup
+  namespace: wordpress-ns
+spec:
+  schedule: "0 0 * * *" 
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: backup-container
+            image: amazon/aws-cli:latest
+            env:
+            - name: MYSQL_PWD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secrets
+                  key: MYSQL_ROOT_PASSWORD
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: aws-secrets
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aws-secrets
+                  key: AWS_SECRET_ACCESS_KEY
+            command:
+            - /bin/sh
+            - -c
+            - | 
+              yum install -y mariadb105
+              FILENAME="wp-db-$(date +%Y%m%d-%H%M).sql"
+              mysqldump -h db-service -u root wordpress > /tmp/$FILENAME
+              aws s3 cp /tmp/$FILENAME s3://wp-bucket-659816910640-us-east-1-an/backups/$FILENAME
+              echo "Backup $FILENAME uploaded successfully!"
+          restartPolicy: OnFailure

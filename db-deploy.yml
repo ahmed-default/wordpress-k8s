@@ -1,0 +1,35 @@
+apiVersion: apps/v1      
+kind: Deployment
+metadata:
+  name: db-deploy        
+  namespace: wordpress-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+      - name: mysql
+        image: mariadb:10.6.4-focal
+        args:
+          - "--default-authentication-plugin=mysql_native_password"
+        ports:
+        - containerPort: 3306
+        envFrom:
+        - secretRef:
+            name: db-secrets
+
+        volumeMounts:
+        - name: mysql-persistent-storage
+          mountPath: /var/lib/mysql
+
+
+      volumes:
+      - name: mysql-persistent-storage
+        persistentVolumeClaim:
+          claimName: db-pvc
