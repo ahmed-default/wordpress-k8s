@@ -10,8 +10,10 @@ stages:
     entrypoint: [""]
   tags:
     - k8s-runner
-  variables:
-    KUBERNETES_MASTER: "https://kubernetes.default.svc"
+  before_script:
+    - mkdir -p ~/.kube
+    - cp "$KUBE_CONFIG" ~/.kube/config
+    - chmod 600 ~/.kube/config
 
 prepare:
   extends: .k8s-base
