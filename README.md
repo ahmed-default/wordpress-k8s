@@ -9,7 +9,10 @@ A simple and automated project to run a WordPress site on a Kubernetes cluster (
 
 ##  What this project does:
 1.  **Automation:** Deploys the entire website automatically using GitLab CI/CD.
-2.  **Scalability:** Runs 2 WordPress containers to handle more traffic.
+2.  **Auto-Scaling (HPA):** Uses **HorizontalPodAutoscaler** to handle traffic.
+    * **Min Replicas:** 2 pods.
+    * **Max Replicas:** 5 pods.
+    * **Target:** Scales up when CPU usage reaches 70%.
 3.  **Storage:** Uses a Persistent Volume (PVC) so your database data is never lost.
 4.  **Security:** All passwords and AWS keys are hidden in GitLab Secrets.
 5.  **Backup:** A daily task (CronJob) uploads your database to AWS S3 Bucket.
@@ -22,6 +25,7 @@ A simple and automated project to run a WordPress site on a Kubernetes cluster (
 * **Database:** MariaDB 10.6 (connected via `db-service`).
 * **Application:** WordPress (connected via `wp-service`).
 * **Ingress:** Traefik (makes the site reachable at `wp.local`).
+* **Scaling:** `wp-hpa` for automatic pod management.
 * **Backup Script:** Uses `amazon/aws-cli` to dump and upload data.
 
 ---

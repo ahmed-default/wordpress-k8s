@@ -44,6 +44,7 @@ deploy-app:
     - kubectl apply -f wp-service.yml
     - kubectl apply -f wp-ingress.yml
     - kubectl apply -f backup-cronjob.yml
+    - kubectl apply -f wp-hpa.yml
     - kubectl rollout status deployment/wp-deploy --namespace=wordpress-ns --timeout=90s
 
 destroy-all:
