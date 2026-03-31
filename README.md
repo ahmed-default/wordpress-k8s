@@ -49,14 +49,19 @@ Just **Push** your code to the `main` branch. GitLab will:
 To see your website:
 1. The Deployment Pipeline
 When you push to the main branch, the GitLab pipeline will automatically start. This ensures a consistent and repeatable deployment process.
+
 ![GitLab Pipeline Success](./images/wp3.PNG)
+
 
 2.  Accessing the Site (Login Page)
 After the pipeline finishes, add the entry to your hosts file ([Master-IP] wp.local). Then, you can access the standard WordPress login page.
+
 ![WordPress Login Page](./images/wp.PNG)
+
 
 3.  Successful Login (The Dashboard)
 Use the credentials you configured to log in. You will then see the WordPress Dashboard, meaning the application is connected to the database and working correctly.
+
 ![WordPress Dashboard](./images/wp2.PNG)
 
 
