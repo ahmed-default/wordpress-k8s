@@ -61,4 +61,3 @@ Use the credentials you configured to log in. You will then see the WordPress Da
 
 
 ---
-**Happy Deploying! **
