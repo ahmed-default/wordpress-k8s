@@ -2,6 +2,11 @@
 
 A simple and automated project to run a WordPress site on a Kubernetes cluster (K3s). It includes a database, persistent storage, and automatic backups everyday.
 
+
+![WordPress project](./images/wp_photo.PNG)
+
+
+
 ##  What this project does:
 1.  **Automation:** Deploys the entire website automatically using GitLab CI/CD.
 2.  **Scalability:** Runs 2 WordPress containers to handle more traffic.
@@ -35,18 +40,25 @@ Make sure you have a **Kubernetes Runner** installed in your cluster with the ta
 ### 3. Run the Pipeline
 Just **Push** your code to the `main` branch. GitLab will:
 1.  Setup the Namespace and Secrets.
-2.  Start the MariaDB Database.
-3.  Start the WordPress Website.
+2.  Deploy the MariaDB Database.
+3.  Deploy the WordPress Website.
 
 ---
 
 ##  Verification
 To see your website:
-1.  Wait for the Pipeline to finish (Green status).
-2.  Check the Pods: `kubectl get pods -n wordpress-ns`.
-3.  Add the domain to your PC:
-    * Open `hosts` file.
-    * Add: `[Master-IP] wp.local`.
+1. The Deployment Pipeline
+When you push to the main branch, the GitLab pipeline will automatically start. This ensures a consistent and repeatable deployment process.
+![GitLab Pipeline Success](./images/wp3.PNG)
+
+2.  Accessing the Site (Login Page)
+After the pipeline finishes, add the entry to your hosts file ([Master-IP] wp.local). Then, you can access the standard WordPress login page.
+![WordPress Login Page](./images/wp.PNG)
+
+3.  Successful Login (The Dashboard)
+Use the credentials you configured to log in. You will then see the WordPress Dashboard, meaning the application is connected to the database and working correctly.
+![WordPress Dashboard](./images/wp2.PNG)
+
 
 ---
 **Happy Deploying! **
