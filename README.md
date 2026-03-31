@@ -76,5 +76,13 @@ Use the credentials you configured to log in. You will then see the WordPress Da
 
 
 
+4.  Database Backups (AWS S3)
+To ensure data safety, the system performs a daily backup. You can verify that the SQL dumps are being uploaded correctly to your S3 bucket. 
+
+
+
+![AWS S3 Database Backups](./images/s3.PNG)
+
+
 
 ---
