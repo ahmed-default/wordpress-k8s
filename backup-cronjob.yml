@@ -11,7 +11,7 @@ spec:
         spec:
           containers:
           - name: backup-container
-            image: amazon/aws-cli:latest
+            image: amazon/aws-cli:2.43.7
             env:
             - name: MYSQL_PWD
               valueFrom:
